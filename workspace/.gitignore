@@ -1,6 +1,8 @@
 .venv/
 __pycache__/
 *.pyc
+# 합성 시드 DB는 build_synthetic_db.py로 재생성 가능 → 추적 제외
+/data/*.db
 # 산출물은 재생성 가능 → 추적 제외 (.gitkeep만 유지)
 /outputs/*
 !/outputs/.gitkeep

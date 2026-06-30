@@ -2,15 +2,22 @@
 name = "opt-plan-workspace"
 version = "0.0.0"
 description = "opt-plan 에이전트 작업 영역 — 신규 optimizer/백테스트. 원본 reference는 읽기 전용."
-requires-python = "==3.14.3"
+# reference는 ==3.14.3 핀이나, 여기선 reference를 PYTHONPATH로 import만 하므로
+# 과학패키지 휠 가용성이 좋은 범위로 잡는다(app 코드는 표준 pandas/cvxpy 수준).
+requires-python = ">=3.12,<3.14"
+# 런타임 의존성만 직접 명시 — reference를 editable 설치하지 않아 reference의
+# [tool.uv.workspace] members(package-bombe 등, 로컬 부재) 해석 문제(C4)를 회피한다.
+# `app`은 run_plan.py가 sys.path로 로드한다.
 dependencies = [
-    "optimal-production-planning",
+    "pandas",
+    "numpy",
+    "cvxpy",
+    "pyscipopt",
+    "scikit-learn",
+    "sqlalchemy",
+    "xgboost>=3.3.0",
 ]
 
-# 워크스페이스 프로젝트 자체는 빌드/설치하지 않는다 (스크립트 실행용 env만 관리).
+# 워크스페이스 프로젝트 자체는 빌드/설치하지 않는다(스크립트 실행용 env만 관리).
 [tool.uv]
 package = false
-
-# 원본을 editable로 연결 → workspace 코드에서 `from app... import` 상속 가능, 소스는 불변.
-[tool.uv.sources]
-optimal-production-planning = { path = "../reference/optimal-production-planning", editable = true }
