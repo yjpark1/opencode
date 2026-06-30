@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+# 산출물은 재생성 가능 → 추적 제외 (.gitkeep만 유지)
+/outputs/*
+!/outputs/.gitkeep

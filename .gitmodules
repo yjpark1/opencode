@@ -1,0 +1,3 @@
+[submodule "reference/optimal-production-planning"]
+	path = reference/optimal-production-planning
+	url = git@gitlab.lgresearch.ai:yj.park/optimal-production-planning.git

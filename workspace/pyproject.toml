@@ -1,0 +1,16 @@
+[project]
+name = "opt-plan-workspace"
+version = "0.0.0"
+description = "opt-plan 에이전트 작업 영역 — 신규 optimizer/백테스트. 원본 reference는 읽기 전용."
+requires-python = "==3.14.3"
+dependencies = [
+    "optimal-production-planning",
+]
+
+# 워크스페이스 프로젝트 자체는 빌드/설치하지 않는다 (스크립트 실행용 env만 관리).
+[tool.uv]
+package = false
+
+# 원본을 editable로 연결 → workspace 코드에서 `from app... import` 상속 가능, 소스는 불변.
+[tool.uv.sources]
+optimal-production-planning = { path = "../reference/optimal-production-planning", editable = true }

@@ -11,6 +11,10 @@
       "path": "~/.local/share/opencode",
       "description": "Contains opencode logs and data",
     },
+    "opt-prod-plan": {
+      "path": "reference/optimal-production-planning",
+      "description": "원본 생산계획 MILP 시스템(actuator OIS). 읽기 전용 grounding/상속 기반 — 절대 수정 금지. 신규 작업은 workspace/ 에서.",
+    },
   },
   "mcp": {},
   "tools": {
